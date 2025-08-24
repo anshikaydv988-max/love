@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💖 Surprise for You 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background: linear-gradient(120deg, #ffe6f0, #fff0f5);
+      color: #ff3366;
+      padding: 50px;
+      overflow-x: hidden;
+    }
+
+    h1, h2 {
+      font-family: 'Pacifico', cursive;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    button {
+      background-color: #ff99cc;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #ff66aa;
+      transform: scale(1.1);
+    }
+
+    img {
+      margin-top: 20px;
+      width: 200px;
+      border-radius: 15px;
+      animation: float 2s infinite alternate;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-15px); }
+    }
+
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #ff3366;
+      opacity: 0.7;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>💌 Click Me for a Surprise 💌</h1>
+  <button id="btn1">Click Me!</button>
+
+  <div id="message1" class="hidden">
+    <h2>I love you so much! 🥰</h2>
+    <button id="btn2">Next Surprise 🎉</button>
+  </div>
+
+  <div id="message2" class="hidden">
+    <h2>You make me so happy! 💖</h2>
+    <img src="https://cdn.pixabay.com/photo/2017/06/10/07/35/cake-2386743_1280.png" alt="Cake">
+    <button id="btn3">Another Surprise 🎁</button>
+  </div>
+
+  <div id="message3" class="hidden">
+    <h2>Forever and always! 💘</h2>
+    <div class="confetti" id="confetti"></div>
+  </div>
+
+  <audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" autoplay loop></audio>
+
+  <script>
+    const btn1 = document.getElementById('btn1');
+    const btn2 = document.getElementById('btn2');
+    const btn3 = document.getElementById('btn3');
+
+    btn1.addEventListener('click', () => {
+      document.getElementById('message1').classList.remove('hidden');
+      btn1.style.display = 'none';
+    });
+
+    btn2.addEventListener('click', () => {
+      document.getElementById('message2').classList.remove('hidden');
+      document.getElementById('message1').style.display = 'none';
+    });
+
+    btn3.addEventListener('click', () => {
+      document.getElementById('message3').classList.remove('hidden');
+      document.getElementById('message2').style.display = 'none';
+      startConfetti();
+    });
+
+    function startConfetti() {
+      const confettiContainer = document.getElementById('confetti');
+      for(let i=0; i<100; i++){
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti-piece');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 70%)`;
+        confetti.style.animationDuration = (2 + Math.random()*3) + 's';
+        confetti.style.width = confetti.style.height = (5 + Math.random()*10) + 'px';
+        confettiContainer.appendChild(confetti);
+      }
+    }
+  </script>
+</body>
+</html>
